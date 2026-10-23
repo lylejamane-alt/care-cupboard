@@ -7,7 +7,7 @@ const byId=id=>PRODUCTS.find(p=>p.id===id);
 function add(id,q=1){const c=getCart();c[id]=(c[id]||0)+q;setCart(c);const b=document.querySelector('[data-add="'+id+'"]');if(b){b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to cart',1200)}}
 function totals(){const c=getCart();let sub=0;for(const id in c){const p=byId(id);if(p)sub+=p.price*c[id]}const ship=sub===0||sub>=750?0:99;return{c,sub,ship,total:sub+ship}}
 const card=p=>`<a class="card" href="#/product/${p.id}"><img loading="lazy" src="${p.img}" alt="${p.title}"><div><h3>${p.title}</h3><span class="price">${R(p.price)}</span></div></a>`;
-function home(){const feat=PRODUCTS.filter(p=>p.cols.includes('Best Sellers')||p.type==='Health Monitors').slice(0,8);
+function home(){const feat=PRODUCTS.slice(0,8);
 app.innerHTML=`<section class="hero"><h1>Care for your loved ones, at home</h1><p>Blood pressure monitors, pulse oximeters, first aid, carer and bathroom aids – genuine products from trusted South African suppliers, delivered to your door.</p><a class="btn" href="#/shop">Shop now</a></section>
 <div class="trust"><div><strong>🚚 Free delivery over R750</strong><br>R99 flat rate anywhere in South Africa.</div><div><strong>✔ Genuine products</strong><br>Supplied by EJ Surgical Solutions, who also supply hospitals.</div><div><strong>🔒 Simple, safe EFT</strong><br>Pay straight into our Capitec Business account.</div><div><strong>💬 Real people</strong><br>Email or WhatsApp 081 736 1219.</div></div>
 <h2>Featured products</h2><div class="grid">${feat.map(card).join('')}</div>
