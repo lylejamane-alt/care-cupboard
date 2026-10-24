@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lylejamane-alt.github.io/care-cupboard/sitemap.xml
