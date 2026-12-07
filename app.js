@@ -31,9 +31,9 @@ const msg=`Care Cupboard order ${no}\n\n${lines.join('\n')}\nSubtotal: ${R(t.sub
 localStorage.setItem('cc_last',JSON.stringify({no,msg,total:t.total}));setCart({});done()}}
 function done(){const o=JSON.parse(localStorage.getItem('cc_last')||'null');if(!o){location.hash='#/';return}
 app.innerHTML=`<h1>Thank you! Order ${o.no}</h1><p><strong>Step 1:</strong> send us your order so we can confirm stock and delivery:</p>
-<p><a class="btn" id="mail" href="mailto:lyle.jamane@ejsurgicalsolutions.co.za?subject=${encodeURIComponent('Care Cupboard order '+o.no)}&body=${encodeURIComponent(o.msg)}">Email order</a> <a class="btn alt" id="wa" href="https://wa.me/27817361219?text=${encodeURIComponent(o.msg)}">Send on WhatsApp</a></p>
+<p><a class="btn" id="mail" href="mailto:orders@ejsurgicalsolutions.co.za?subject=${encodeURIComponent('Care Cupboard order '+o.no)}&body=${encodeURIComponent(o.msg)}">Email order</a> <a class="btn alt" id="wa" href="https://wa.me/27817361219?text=${encodeURIComponent(o.msg)}">Send on WhatsApp</a></p>
 <p><strong>Step 2:</strong> pay ${R(o.total)} by EFT:</p><div class="box"><table class="eft"><tr><td>Account name</td><td><strong>EJ SURGICAL SOLUTIONS (PTY) LTD</strong></td></tr><tr><td>Bank</td><td>Capitec Business</td></tr><tr><td>Account number</td><td><strong>1055952179</strong></td></tr><tr><td>Branch code</td><td>450105</td></tr><tr><td>Reference</td><td><strong>${o.no}</strong></td></tr><tr><td>Amount</td><td><strong>${R(o.total)}</strong></td></tr></table></div>
-<p class="note">Please use your order number as the payment reference and email proof of payment to lyle.jamane@ejsurgicalsolutions.co.za. We dispatch once payment clears.</p><pre class="box" style="white-space:pre-wrap">${o.msg.replace(/</g,'&lt;')}</pre>`}
+<p class="note">Please use your order number as the payment reference and email proof of payment to orders@ejsurgicalsolutions.co.za. We dispatch once payment clears.</p><pre class="box" style="white-space:pre-wrap">${o.msg.replace(/</g,'&lt;')}</pre>`}
 function page(n){app.innerHTML=`<article class="box">${PAGES[n]||'<p>Page not found.</p>'}</article>`}
 function route(){const[,a,b]=(location.hash||'#/').split('/');window.scrollTo(0,0);
 ({'':home,shop:()=>shop(b),product:()=>product(b),cart,checkout,done,page:()=>page(b)}[a||'']||home)()}
